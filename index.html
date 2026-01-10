@@ -18,7 +18,6 @@
         /* --- BASE STYLING --- */
         body {
             background: var(--dark-wood);
-            /* A high-end radial gradient to simulate a candle-lit room */
             background-image: radial-gradient(circle at center, #3d2b1f 0%, #0a0600 100%);
             display: flex;
             justify-content: center;
@@ -48,7 +47,6 @@
             padding: 40px 30px;
             border-radius: 4px;
             position: relative;
-            /* Multi-layered shadow for realistic depth */
             box-shadow: 
                 0 0 0 2px var(--ink), 
                 0 0 0 8px var(--gold),
@@ -59,7 +57,7 @@
             max-width: 450px;
             border: 1px solid rgba(0,0,0,0.2);
             box-sizing: border-box;
-            animation: float 6s ease-in-out infinite; /* Smooth floating animation */
+            animation: float 6s ease-in-out infinite;
         }
 
         /* Decorative Scroll Corners */
@@ -74,14 +72,17 @@
         }
 
         .jumbled-text {
-            font-family: 'Special Elite', cursive; /* Typewriter font for the cipher */
-            font-size: clamp(2.5rem, 8vw, 2rem);
+            font-family: 'Special Elite', cursive;
+            font-size: clamp(2.5rem, 8vw, 2.5rem);
             font-weight: bold;
-            letter-spacing: 10px;
+            letter-spacing: 0.15em;
             color: var(--blood-red);
-            margin: 20px 0;
+            margin: 20px auto;
             filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
             text-transform: uppercase;
+            width: fit-content;
+            display: block;
+            line-height: 1.1;
         }
 
         p {
@@ -145,11 +146,16 @@
 
         #poster-img {
             max-width: 100%;
+            width: 100%;
             height: auto;
+            max-height: 70vh;
+            object-fit: contain;
             border: 10px solid white;
             border-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png') 30 round;
             box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            margin-top: 15px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 8px;
         }
 
         /* --- ANIMATIONS --- */
@@ -181,15 +187,30 @@
 
         /* Mobile specific adjustments */
         @media (max-width: 480px) {
-            .parchment-card { padding: 30px 20px; }
-            .jumbled-text { letter-spacing: 6px; }
+            .parchment-card { 
+                padding: 30px 20px; 
+                margin: 10px;
+            }
+            .jumbled-text { 
+                letter-spacing: 0.12em; 
+            }
+            #poster-img {
+                max-height: 60vh;
+                border-width: 8px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            #poster-img {
+                max-height: 75vh;
+            }
         }
     </style>
 </head>
 <body>
 
     <div id="login-screen" class="parchment-card">
-        <div class="jumbled-text" id="display-jumbled">OTRIMOAUDUI</div>   <!-- enter jumbled word here -->
+        <div class="jumbled-text" id="display-jumbled">OTRIMOAUDUI</div>
         <p>Unscramble the cipher to claim the treasure...</p>
         
         <input type="text" id="user-input" placeholder="Type the Word..." autocomplete="off">
@@ -199,13 +220,11 @@
 
     <div id="poster-screen" class="parchment-card" style="display: none;">
         <h2>Solve the riddle for next place</h2>
-        <img src="riddle1.jpeg" alt="Treasure Map" id="poster-img">   <!-- enter poster here acccording to jpg or jpeg or png -->
-        <br><br>
-        <button onclick="location.reload()" style="padding: 10px; font-size: 0.8rem; width: auto;">Lock the Vault</button>
+        <img src="riddle1.jpeg" alt="Treasure Map" id="poster-img">
     </div>
 
     <script>
-        const secretWord = "AUDITORIUM";    // The correct password word
+        const secretWord = "AUDITORIUM";    // CHANGE ONLY THIS LINE FOR NEW WORDS
 
         function checkAnswer() {
             const input = document.getElementById('user-input').value.trim().toUpperCase();
@@ -214,7 +233,6 @@
             const poster = document.getElementById('poster-screen');
 
             if (input === secretWord) {
-                // Smooth transition
                 login.style.transition = "opacity 0.5s ease";
                 login.style.opacity = "0";
                 setTimeout(() => {
@@ -239,5 +257,4 @@
     </script>
 
 </body>
-
 </html>
